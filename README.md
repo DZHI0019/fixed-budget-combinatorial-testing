@@ -1,12 +1,18 @@
 # 固定预算下的组合覆盖与故障检出
 
-[English README](README.en.md) · [2,217 行六值覆盖阵列（英文构造及复核说明）](six-level/2217/README.md)
+[English README](README.en.md) · [2,217 行六值覆盖阵列（英文构造及复核说明）](six-level/2217/README.md) · [许可范围](LICENSES.md)
+
+[![CA2217 reproducibility](https://github.com/DZHI0019/fixed-budget-combinatorial-testing/actions/workflows/reproducibility.yml/badge.svg)](https://github.com/DZHI0019/fixed-budget-combinatorial-testing/actions/workflows/reproducibility.yml)
 
 Soma · 使用 GPT 6.2 辅助完成 · 2026-11-26 · 未经同行评审
 
 [阅读中文论文（PDF）](paper/paper-zh.pdf) · [查看 12 项最优配置](lower/settings.csv) · [复核完整穷举](upper/UPPER.md)
 
 在 JHipster 3.6.1 的固定 14 字段模型中，12 种配置的二项覆盖最优值是 642。在独立的 MinePump 基准上，两份清单都测 12 种配置，都覆盖了全部 60 个可行二项组合。第一份漏掉了全部八个历史失败配置，第二份命中全部八个。四个外部基准的精确端点和验证程序见[外部验证报告](transfer/README.md)。全部实验均是回顾性研究。“失败配置数”“失败事件数”“故障类别数”是不同单位。六值覆盖阵列是另一项数学构造，其复核材料单列于 six-level 和 formal。
+
+## 最新六值覆盖阵列（2026-11-28）
+
+已构造并验证 **CA(2217; 3, 10609, 6)**，比原 2,340 行减少 123 行。已证实的范围为 404 ≤ CAN(3,10609,6) ≤ 2217。不是全局最优或世界首创的证明。全部 128 个通用验证分片均通过；[构造与复现说明](six-level/2217/README.md) · [2217 行 Lean 形式化](six-level/2217/formal_lean4/README.md)。
 
 ## 证据和信任边界
 
@@ -15,6 +21,7 @@ Soma · 使用 GPT 6.2 辅助完成 · 2026-11-26 · 未经同行评审
 |JHipster 的 12 个真实配置覆盖 642 项|原始 CSV 逐行复算。将全部 26,256 行无损转为 Lean 表示后，由内核确认具体清单的分数及通用 648 上界。逐行编码与原始文件的对应关系另由 Python 和数据指纹核实。|
 |JHipster 不可能达到 643 项|整数搜索排除 29 个等价类，另行枚举直方图、核对对称性，并对剪枝程序做边界测试。upper/formal/LossIdentity.lean 证明了目标与损失之间的恒等式及剪枝的必要条件。完整 C# 穷举器和直方图转换尚未形式化。|
 |四个基准在二项满覆盖下能够命中的历史失败配置数的最小值和最大值|transfer/formal/Transfer.lean 核实全部端点的清单和普适上下界。transfer/formal/MinePumpMinimum.lean 核实六个布尔开关的完整数据空间，证明其三项全覆盖最少需要 12 行。两个模块使用 Lean 标准库和内核有限计算。|
+|最新六值构造有 2,217 行、10,609 列并且具有三项覆盖|独立结构验证与 128 个通用分片无遗漏；Lean 4 的 `CA2217.CA_2217_3_10609_6` 证明完整覆盖性质，使用五处 native_decide（含可信原生计算），与发布矩阵的 23,520,153 个单元逐字节相同。具体[证明、日志和重放](six-level/2217/formal_lean4/README.md)。|
 |六值构造有 2,340 行、10,609 列并且具有三项覆盖|formal/GridResult.lean 给出完整存在性定理。几何归约由内核证明。四个有限事实使用 Lean 的 native_decide，信任边界包括 Lean 编译器的计算结果；源代码与内核输出列出这四处。独立 Python 程序另外从完整 CSV 核对其 24,825,060 个单元。|
 
 ## 重放 JHipster 的精确结果
@@ -53,6 +60,12 @@ python formal/verify_grid.py six-level/test-plan.csv.gz
 ~~~
 
 若要单独核验上界的损失恒等式，在 formal 目录执行 `lake env lean ../upper/formal/LossIdentity.lean`。四个外部项目的端点、对照表和最少行数证明可按[外部验证说明](transfer/README.md)重放。纸面研究、真实数据采集、文献优先权及来源标签的准确性均不能由 Lean 代为验证。
+
+## 发布与自动验证
+
+[自动验证](https://github.com/DZHI0019/fixed-budget-combinatorial-testing/actions/workflows/reproducibility.yml) 检查 2217 行矩阵的文件哈希、重生成、结构验证、独立见证、保存分片日志、通用验证器正反例、404 下界的已提交有理证书及独立 Lean 证明。工具链为固定摘要的 Lean 4.30.0-rc2，形式化 2217 不依赖 mathlib。CI 不等同于全量通用穷举；后者可在 [手动分片工作流](https://github.com/DZHI0019/fixed-budget-combinatorial-testing/actions/workflows/full-generic-shard.yml) 逐片运行，或使用原有本地重放脚本。历史 JHipster 和外部基准的全部复算仍按上述文档手动执行。
+
+代码、原创阵列及第三方材料的许可范围列在 [LICENSES.md](LICENSES.md)。引用时注明确切提交、原始来源及 AI 辅助。
 
 ## 来源
 

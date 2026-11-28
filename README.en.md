@@ -2,11 +2,13 @@
 
 Soma · Research assisted by GPT 6.2 · 2026-11-26 · Not peer reviewed
 
-[中文 README](README.md) · [Read the original Chinese paper (PDF)](paper/paper-zh.pdf) · [View the optimal 12 configurations](lower/settings.csv) · [Replay the exhaustive upper-bound computation](upper/UPPER.md)
+[中文 README](README.md) · [License scope](LICENSES.md) · [Read the original Chinese paper (PDF)](paper/paper-zh.pdf) · [View the optimal 12 configurations](lower/settings.csv) · [Replay the exhaustive upper-bound computation](upper/UPPER.md)
 
 **Covering-array update (2026-11-28):** [CA(2217; 3, 10609, 6), construction, exact verification and bounds](six-level/2217/README.md). The verified construction improves the earlier 2,340-row array by 123 rows. The independently checked bounds are 404 ≤ CAN(3,10609,6) ≤ 2217; neither global optimality nor worldwide priority is claimed.
 
 In the fixed 14-field model of JHipster 3.6.1, the optimal pairwise coverage achievable with 12 configurations is 642. On the independent MinePump benchmark, two plans each test 12 configurations and cover all 60 feasible pairs. The first misses all eight historical failing configurations; the second hits all eight. Exact endpoints and verification programs for four external benchmarks are provided in the [external validation report](transfer/README.md). All experiments are retrospective. Counts of failing configurations, failure events, and fault categories are distinct measures. The six-level covering array is a separate mathematical construction, documented under `six-level` and `formal`.
+
+[![CA2217 reproducibility](https://github.com/DZHI0019/fixed-budget-combinatorial-testing/actions/workflows/reproducibility.yml/badge.svg)](https://github.com/DZHI0019/fixed-budget-combinatorial-testing/actions/workflows/reproducibility.yml)
 
 ## Evidence and trust boundaries
 
@@ -15,6 +17,7 @@ In the fixed 14-field model of JHipster 3.6.1, the optimal pairwise coverage ach
 | 12 actual JHipster configurations cover 642 pairs | Recompute the score row by row from the original CSV. All 26,256 rows were converted losslessly into a Lean representation; the kernel verifies the score of the specific plan and the general upper bound of 648. The correspondence between the encoded rows and the original file is separately checked using Python and file hashes. |
 | JHipster cannot reach 643 pairs | Integer search excludes 29 equivalence classes. Histograms were independently enumerated, symmetries checked, and pruning code tested at boundaries. `upper/formal/LossIdentity.lean` proves the identity linking the objective and loss, and the necessary condition for pruning. The complete C# enumerator and histogram conversion have not been formalized. |
 | Minimum and maximum numbers of historical failing configurations hit by plans with full pairwise coverage in four benchmarks | `transfer/formal/Transfer.lean` verifies the endpoint plans and universal bounds. `transfer/formal/MinePumpMinimum.lean` checks the complete configuration space of six Boolean switches and proves that full three-way coverage needs at least 12 rows. Both modules use the Lean standard library and finite computation checked by the kernel. |
+| The improved six-level construction has 2,217 rows, 10,609 columns, and strength three | Independent structural verification and all 128 generic shards passed without gaps. Lean 4 proves the indexed coverage proposition `CA2217.CA_2217_3_10609_6` using five native finite computations with an explicit trust boundary. Its 23,520,153 exported cells match the published array byte for byte. [Proof, log and replay](six-level/2217/formal_lean4/README.md). |
 | The original six-level construction has 2,340 rows, 10,609 columns, and strength three | `formal/GridResult.lean` gives the full existence theorem. The geometric reduction is kernel-checked. Four finite facts use Lean's `native_decide`; its trust boundary includes compiler computations, and the source and kernel output identify all four. An independent Python program also checks the 24,825,060 cells of the full CSV. |
 
 ## Replaying the exact JHipster result
@@ -53,6 +56,12 @@ python formal/verify_grid.py six-level/test-plan.csv.gz
 ~~~
 
 To check the loss identity separately, run `lake env lean ../upper/formal/LossIdentity.lean` from the `formal` directory. The endpoint results, comparison tables, and minimum-row proof for the four external projects can be replayed following the [external validation instructions](transfer/README.md). Formal verification cannot independently establish the validity of empirical research design, authenticity of data collection, literature priority, or accuracy of source labels.
+
+## Release and continuous verification
+
+The [reproducibility workflow](https://github.com/DZHI0019/fixed-budget-combinatorial-testing/actions/workflows/reproducibility.yml) checks the 2217 artifacts, regeneration, structural verification, exclusive witnesses, recorded shard counts, generic-verifier positive and negative controls, the committed rational certificate for the 404 lower bound, and the separate Lean coverage proof. The 2217 proof requires only a digest-pinned Lean 4.30.0-rc2 toolchain, not mathlib. This workflow does not rerun every generic shard; use the [manual shard workflow](https://github.com/DZHI0019/fixed-budget-combinatorial-testing/actions/workflows/full-generic-shard.yml) for indices 0 through 127 or the documented local full replay. JHipster and external benchmark replays remain documented above and are not claimed to run automatically.
+
+See [LICENSES.md](LICENSES.md) for the separate code, original array, and upstream material licensing scopes. Cite the exact commit, original sources, and disclosed AI assistance.
 
 ## Sources
 

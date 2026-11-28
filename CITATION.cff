@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use these research artifacts, please cite the exact repository commit and original sources."
+title: "Combinatorial Coverage and Fault Detection under a Fixed Budget"
+authors:
+  - family-names: SOMA
+date-released: 2026-11-28
+repository-code: "https://github.com/DZHI0019/fixed-budget-combinatorial-testing"
+abstract: "Retrospective empirical combinatorial-testing bounds, reproducible verification artifacts, and a separately verified six-level strength-three covering array with 2,217 rows and 10,609 columns. AI-assisted research; not peer reviewed."
+keywords:
+  - covering arrays
+  - combinatorial testing
+  - computer-assisted proof
+  - Lean

@@ -1,0 +1,41 @@
+# Python / local virtual environments
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+
+# Lean and build outputs (keep proof sources and recorded logs)
+.lake/
+*.olean
+*.ilean
+*.olean.private
+*.olean.server
+*.c.o
+lean-matrix.u8
+
+# .NET and C/C++ build outputs
+bin/
+obj/
+*.exe
+*.o
+*.obj
+*.dll
+*.pdb
+six-level/2217/ca_verify
+
+# Downloaded data and local replay products
+/jhipster.csv
+/reproduced-plan.json
+/reproduced-upper.log
+/regenerated-census/
+/regenerated-grid.lean
+six-level/2217/array.csv
+six-level/2217/fresh.csv.gz
+six-level/2217/exact_logs/
+*.partial
+
+# Editor/system artifacts
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

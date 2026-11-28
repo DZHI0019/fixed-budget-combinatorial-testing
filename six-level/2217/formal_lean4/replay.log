@@ -1,0 +1,29 @@
+Lean (version 4.30.0-rc2, x86_64-unknown-linux-gnu, commit 3dc1a088b6d2d8eafe25a7cd7ec7b58d731bd7cc, Release)
+Compiling Tables
+Compiling Core
+Compiling Cover
+Compiling Exceptional
+Compiling Geometry
+Compiling Indexed
+Compiling SeedCheck
+Compiling CornerCheck
+Compiling Final
+'CA2217.CA_2217_3_10609_6' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ corner_translation._native.native_decide.ax_1_1,
+ normCorners_checked._native.native_decide.ax_1_1,
+ normSeed_checked._native.native_decide.ax_1_1,
+ CA2217.corr_shift_checked._native.native_decide.ax_1_1✝,
+ CA2217.proj_shift_checked._native.native_decide.ax_1_1✝]
+'CA2217.matrix_correct_from_checks' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ corner_translation._native.native_decide.ax_1_1,
+ CA2217.corr_shift_checked._native.native_decide.ax_1_1✝,
+ CA2217.proj_shift_checked._native.native_decide.ax_1_1✝]
+'CA2217.normSeed_checked' depends on axioms: [propext, Quot.sound, normSeed_checked._native.native_decide.ax_1_1]
+'CA2217.normCorners_checked' depends on axioms: [propext, Quot.sound, normCorners_checked._native.native_decide.ax_1_1]
+'CA2217.row_count' depends on axioms: [propext, Quot.sound]
+Exporting formal matrix
+PASS: byte-for-byte identity with published matrix: 23520153 cells; SHA-256 be35148b13f2f01a041657717cab772bcb4a94b872b0d4d04a0cbed5eabd5d5b
