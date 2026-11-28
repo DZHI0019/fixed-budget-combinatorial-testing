@@ -1,5 +1,7 @@
 # 固定预算下的组合覆盖与故障检出
 
+[English README](README.en.md) · [2,217 行六值覆盖阵列（英文构造及复核说明）](six-level/2217/README.md)
+
 Soma · 使用 GPT 6.2 辅助完成 · 2026-11-26 · 未经同行评审
 
 [阅读中文论文（PDF）](paper/paper-zh.pdf) · [查看 12 项最优配置](lower/settings.csv) · [复核完整穷举](upper/UPPER.md)
