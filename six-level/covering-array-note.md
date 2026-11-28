@@ -34,3 +34,8 @@ This is a construction for unconstrained factors. Applying it to a product requi
 The generator and exported-array checker were written for this experiment. The mathematical seed construction is credited above; the generator uses modular arithmetic and does not incorporate third-party source code or require redistribution of the downloaded seed. Credits for the benchmark compilation belong to Christopher Smolen, the named sources of each table row, and Quantavane for its own families. [ca-tools data and code terms](https://github.com/chrispbsmolen/ca-tools/blob/d7394120eb9703fbd92e5a28cbbda970c298f115/LICENSE-DATA)
 
 The table citation is Christopher Smolen, *ca-tools: a maintained table of covering arrays, with checked arrays and the tools that verify them*, commit d7394120eb9703fbd92e5a28cbbda970c298f115. The construction uses Colbourn’s cyclotomic seed as described above. [Dataset DOI](https://doi.org/10.5281/zenodo.24168008) · [Source terms](LICENSE-DATA-upstream.txt)
+
+
+## Subsequent improvement (2026-11-28)
+
+A new independently verified 2,217-row construction at the same width is available in [2217/](2217/README.md), with the full matrix, proofs, reproducible checks and exact logs. This 2,340-row construction is preserved as the earlier baseline.

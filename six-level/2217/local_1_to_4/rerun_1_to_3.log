@@ -1,0 +1,21 @@
+README.md: OK
+run.sh: OK
+test-plan.csv.gz: OK
+constant_witness.cpp: OK
+local_merge.cpp: OK
+verify_local_merge.cpp: OK
+verify_three_const.cpp: OK
+verify_residual.py: OK
+triangle_residual_certificates.csv: OK
+PASS exact translation covariance over all cells
+block 0 reps 10506 min forced 0 full 0
+block 1 reps 21012 min forced 0 full 0
+block 2 reps 31518 min forced 0 full 0
+block 3 reps 42024 min forced 0 full 872
+finished 42025 representatives, min 309 max 10609 full 872
+CERTIFIED 2456436 UNKNOWN 0 total 2456436
+PASS exact 2456436 pair obstructions; 16979 independently validated exclusive row-column witnesses.
+reps 5935890 unique 30423096 added 61800 coverage 10609 10609 10609 10609 10609 10609
+validated exclusive row-column witnesses 23516651
+CERTIFIED 1813666825 UNKNOWN 1755 TOTAL 1813668580 fully covered pair prefixes 2455116
+PASS ALL 1755 residual deletion triples have three directly verified pairwise incompatible exclusive interactions.

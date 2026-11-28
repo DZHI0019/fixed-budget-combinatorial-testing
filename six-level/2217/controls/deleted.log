@@ -1,0 +1,4 @@
+read 2216 rows x 3 columns over v=6 (t=3, 1 threads)
+checked 1 column sets in 0.00 s (avx2, one-hot lanes, stopped early)
+NOT A COVERING ARRAY: 1 of 1 column sets have gaps (1 missing tuples total)
+  missing: columns (0,1,2) tuple (0,0,0)

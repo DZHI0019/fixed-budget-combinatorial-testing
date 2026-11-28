@@ -1,0 +1,7 @@
+read 2217 rows x 10609 columns over v=6 (t=3, 8 threads)
+shard 112 of 128: column sets whose smallest column is 112 mod 128
+checked 1533037888 column sets in 59.21 s (avx2, value planes)
+
+real	0m59.608s
+user	5m45.955s
+sys	0m0.345s

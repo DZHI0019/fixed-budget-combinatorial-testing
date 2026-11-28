@@ -1,0 +1,5 @@
+PASS common column census 661642860 / 665485485, exact residual 3842625
+verified stage 1 certified 2798355 remaining 1044270
+verified stage 2 certified 417690 remaining 626580
+verified stage 3 certified 626580 remaining 0
+PASS all 665485485 correction-only four-row deletions require >=4 new rows, with all other original rows fixed.

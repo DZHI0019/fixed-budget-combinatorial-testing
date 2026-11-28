@@ -1,0 +1,84 @@
+README.md: OK
+run.sh: OK
+test-plan.csv.gz: OK
+anchored_four_scan.cpp: OK
+constant_witness.cpp: OK
+correction_four_ap.cpp: OK
+correction_four_ap3.cpp: OK
+correction_four_pair2.cpp: OK
+correction_four_scan.cpp: OK
+fixed_constant_four.cpp: OK
+local_merge.cpp: OK
+verify_anchored_scan.cpp: OK
+verify_correction_four.cpp: OK
+verify_fixed_constants.cpp: OK
+verify_local_merge.cpp: OK
+verify_three_const.cpp: OK
+verify_residual.py: OK
+verify_anchored_residual.py: OK
+check_counts.py: OK
+triangle_residual_certificates.csv: OK
+PASS exact translation covariance over all cells
+block 0 reps 10506 min forced 0 full 0
+block 1 reps 21012 min forced 0 full 0
+block 2 reps 31518 min forced 0 full 0
+block 3 reps 42024 min forced 0 full 872
+finished 42025 representatives, min 309 max 10609 full 872
+CERTIFIED 2456436 UNKNOWN 0 total 2456436
+PASS exact 2456436 pair obstructions; 16979 independently validated exclusive row-column witnesses.
+reps 5935890 unique 30423096 added 61800 coverage 10609 10609 10609 10609 10609 10609
+validated exclusive row-column witnesses 23516651
+CERTIFIED 1813666825 UNKNOWN 1755 TOTAL 1813668580 fully covered pair prefixes 2455116
+PASS ALL 1755 residual deletion triples have three directly verified pairwise incompatible exclusive interactions.
+correction-only 4-for-3 common column obstruction: 661642860 / 665485485 unresolved 3842625
+Same-AP obstruction 2798355 remaining 1044270
+Three same-AP + fourth conflicting witness 417690 remaining 626580
+Two private AP pairs with disjoint symbols 626580 remaining 0
+PASS common column census 661642860 / 665485485, exact residual 3842625
+verified stage 1 certified 2798355 remaining 1044270
+verified stage 2 certified 417690 remaining 626580
+verified stage 3 certified 626580 remaining 0
+PASS all 665485485 correction-only four-row deletions require >=4 new rows, with all other original rows fixed.
+fixed subsets with >=1 constant 46078005 common 45603975 pair 474030 triple 0 unresolved 0
+PASS independently counted 46078005 fixed-only quadruples containing a constant: 45603975 common, 474030 paired private interaction certificate.
+anchor 0 row 6 cases 1811214360 common column 1811212605 residual 1755
+anchor 1 row 109 cases 1570111136 common column 1570109381 residual 1755
+anchor 2 row 212 cases 1351414120 common column 1351412365 residual 1755
+anchor 3 row 315 cases 1154030585 common column 1154028830 residual 1755
+anchor 4 row 418 cases 976867804 common column 976866049 residual 1755
+anchor 5 row 521 cases 818833050 common column 818831295 residual 1755
+anchor 6 row 624 cases 678833596 common column 678831841 residual 1755
+anchor 7 row 727 cases 555776715 common column 555774960 residual 1755
+anchor 8 row 830 cases 448569680 common column 448567925 residual 1755
+anchor 9 row 933 cases 356119764 common column 356118009 residual 1755
+anchor 10 row 1036 cases 277334240 common column 277332485 residual 1755
+anchor 11 row 1139 cases 211120381 common column 211118626 residual 1755
+anchor 12 row 1242 cases 156385460 common column 156383705 residual 1755
+anchor 13 row 1345 cases 112036750 common column 112034995 residual 1755
+anchor 14 row 1448 cases 76981524 common column 76979769 residual 1755
+anchor 15 row 1551 cases 50127055 common column 50125300 residual 1755
+anchor 16 row 1654 cases 30380616 common column 30378861 residual 1755
+anchor 17 row 1757 cases 16649480 common column 16647725 residual 1755
+anchor 0 row 6 cases 1811214360 common column 1811212605 residual 1755
+anchor 1 row 109 cases 1570111136 common column 1570109381 residual 1755
+anchor 2 row 212 cases 1351414120 common column 1351412365 residual 1755
+anchor 3 row 315 cases 1154030585 common column 1154028830 residual 1755
+anchor 4 row 418 cases 976867804 common column 976866049 residual 1755
+anchor 5 row 521 cases 818833050 common column 818831295 residual 1755
+anchor 6 row 624 cases 678833596 common column 678831841 residual 1755
+anchor 7 row 727 cases 555776715 common column 555774960 residual 1755
+anchor 8 row 830 cases 448569680 common column 448567925 residual 1755
+anchor 9 row 933 cases 356119764 common column 356118009 residual 1755
+anchor 10 row 1036 cases 277334240 common column 277332485 residual 1755
+anchor 11 row 1139 cases 211120381 common column 211118626 residual 1755
+anchor 12 row 1242 cases 156385460 common column 156383705 residual 1755
+anchor 13 row 1345 cases 112036750 common column 112034995 residual 1755
+anchor 14 row 1448 cases 76981524 common column 76979769 residual 1755
+anchor 15 row 1551 cases 50127055 common column 50125300 residual 1755
+anchor 16 row 1654 cases 30380616 common column 30378861 residual 1755
+anchor 17 row 1757 cases 16649480 common column 16647725 residual 1755
+example same-AP count 836
+all 1755 correction triples have a same-AP private certificate
+PASS 31590 direct four-way mutually incompatible private-interaction certificates
+PASS all 18 anchored cases; actual representative subsets 10652786316 direct residual certificates 31590
+ALL FOUR-ROW SELECTIONS CERTIFIED VIA COMPLETE TRANSLATION REDUCTION: 1003865559030

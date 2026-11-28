@@ -1,0 +1,3 @@
+example same-AP count 760
+all 1755 correction triples have a same-AP private certificate
+PASS 31590 direct four-way mutually incompatible private-interaction certificates
